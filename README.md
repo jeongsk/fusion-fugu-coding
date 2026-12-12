@@ -35,7 +35,7 @@ specialized review perspectives, plus safety guardrails.
 > the same command without the prefix). Type `/` and start typing `fusion` or `fugu`
 > to find them.
 
-It also ships:
+It also ships (paths are relative to the plugin folder `fusion-fugu-coding/`):
 
 - **7 subagents** in `agents/` — `bug-reviewer`, `test-reviewer`, `security-reviewer`,
   `architecture-reviewer`, `fusion-judge`, `fugu-thinker`, `fugu-verifier`.
@@ -211,20 +211,22 @@ they are not a substitute for reviewing what the agent does.
 ## 8. Layout
 
 ```
-fusion-fugu-coding/
-  .claude-plugin/plugin.json      # manifest
-  README.md
-  skills/
-    fusion-review/ SKILL.md  rubrics/{bug,test,security,architecture,judge}.md  examples/review-output.json
-    fugu-plan/     SKILL.md  templates/execution-plan.md
-    fugu-fix/      SKILL.md  templates/repair-instruction.md
-    fugu-verify/   SKILL.md  rubrics/verification-rubric.md
-  agents/ bug-reviewer.md test-reviewer.md security-reviewer.md architecture-reviewer.md
-          fusion-judge.md fugu-thinker.md fugu-verifier.md
-  hooks/  hooks.json
-          prevent-secret-read.sh block-dangerous-bash.sh
-          collect-diff-after-edit.sh run-checks-after-change.sh
-  scripts/ get-diff.sh detect-project.sh run-checks.sh secret-scan.sh summarize-diff.sh
+fusion-fugu-coding/                 # repository root — the marketplace
+  .claude-plugin/marketplace.json   # marketplace manifest
+  README.md  README.ko.md  LICENSE
+  fusion-fugu-coding/               # the plugin itself
+    .claude-plugin/plugin.json      # plugin manifest
+    skills/
+      fusion-review/ SKILL.md  rubrics/{bug,test,security,architecture,judge}.md  examples/review-output.json
+      fugu-plan/     SKILL.md  templates/execution-plan.md
+      fugu-fix/      SKILL.md  templates/repair-instruction.md
+      fugu-verify/   SKILL.md  rubrics/verification-rubric.md
+    agents/ bug-reviewer.md test-reviewer.md security-reviewer.md architecture-reviewer.md
+            fusion-judge.md fugu-thinker.md fugu-verifier.md
+    hooks/  hooks.json
+            prevent-secret-read.sh block-dangerous-bash.sh
+            collect-diff-after-edit.sh run-checks-after-change.sh
+    scripts/ get-diff.sh detect-project.sh run-checks.sh secret-scan.sh summarize-diff.sh
 ```
 
 ## 9. Design mapping

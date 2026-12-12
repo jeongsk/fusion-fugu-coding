@@ -34,7 +34,7 @@ Claude Code이며, 이 플러그인은 반복 가능한 오케스트레이션과
 > `/fusion-fugu-coding:fusion-review` 처럼 표시됩니다(원래 계획서의 짧은 표기 `/fusion-review`와
 > 같은 명령). `/`를 입력하고 `fusion` 또는 `fugu`를 치면 찾을 수 있습니다.
 
-함께 제공되는 것:
+함께 제공되는 것(경로는 플러그인 폴더 `fusion-fugu-coding/` 기준):
 
 - `agents/`의 **서브에이전트 7개** — `bug-reviewer`, `test-reviewer`, `security-reviewer`,
   `architecture-reviewer`, `fusion-judge`, `fugu-thinker`, `fugu-verifier`.
@@ -206,20 +206,22 @@ Fusion 리뷰 후 결정을 반환합니다. 수정하지 않습니다.
 ## 8. 구조
 
 ```
-fusion-fugu-coding/
-  .claude-plugin/plugin.json      # 매니페스트
-  README.md
-  skills/
-    fusion-review/ SKILL.md  rubrics/{bug,test,security,architecture,judge}.md  examples/review-output.json
-    fugu-plan/     SKILL.md  templates/execution-plan.md
-    fugu-fix/      SKILL.md  templates/repair-instruction.md
-    fugu-verify/   SKILL.md  rubrics/verification-rubric.md
-  agents/ bug-reviewer.md test-reviewer.md security-reviewer.md architecture-reviewer.md
-          fusion-judge.md fugu-thinker.md fugu-verifier.md
-  hooks/  hooks.json
-          prevent-secret-read.sh block-dangerous-bash.sh
-          collect-diff-after-edit.sh run-checks-after-change.sh
-  scripts/ get-diff.sh detect-project.sh run-checks.sh secret-scan.sh summarize-diff.sh
+fusion-fugu-coding/                 # 저장소 루트 = 마켓플레이스
+  .claude-plugin/marketplace.json   # 마켓플레이스 매니페스트
+  README.md  README.ko.md  LICENSE
+  fusion-fugu-coding/               # 플러그인 본체
+    .claude-plugin/plugin.json      # 플러그인 매니페스트
+    skills/
+      fusion-review/ SKILL.md  rubrics/{bug,test,security,architecture,judge}.md  examples/review-output.json
+      fugu-plan/     SKILL.md  templates/execution-plan.md
+      fugu-fix/      SKILL.md  templates/repair-instruction.md
+      fugu-verify/   SKILL.md  rubrics/verification-rubric.md
+    agents/ bug-reviewer.md test-reviewer.md security-reviewer.md architecture-reviewer.md
+            fusion-judge.md fugu-thinker.md fugu-verifier.md
+    hooks/  hooks.json
+            prevent-secret-read.sh block-dangerous-bash.sh
+            collect-diff-after-edit.sh run-checks-after-change.sh
+    scripts/ get-diff.sh detect-project.sh run-checks.sh secret-scan.sh summarize-diff.sh
 ```
 
 ## 9. 설계 매핑

@@ -11,9 +11,10 @@ You are running a **Fusion-lite** multi-perspective code review: several special
 reviewers inspect the same change, then a judge merges their findings into one
 structured, actionable decision.
 
-Follow the safety principles in `${CLAUDE_PLUGIN_ROOT}/README.md`: never auto-merge,
-never auto-push, never commit, never read secret files, and prefer evidence over
-speculation.
+Follow the safety principles in the repository README
+(https://github.com/jeongsk/fusion-fugu-coding#5-safety-rules-enforced-or-instructed):
+never auto-merge, never auto-push, never commit, never read secret files, and prefer
+evidence over speculation.
 
 ## 1. Determine the review target
 
